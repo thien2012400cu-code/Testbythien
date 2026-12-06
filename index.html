@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bạn hợp nghề công nghệ nào? Phiên bản Giáng sinh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08241c;--bg2:#0d3b2e;--card:#fff8f0;--fg:#1c2a24;--mut:#66756d;--red:#b3202f;--gold:#f2c14e;--line:#e6d9c8;--bar:#eadfcf}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff8f0;font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55;
+background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%) fixed}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:28px 16px 56px}
+h1{font-family:"Mountains of Christmas",Georgia,serif;font-size:2.4rem;line-height:1.1;margin:0 0 8px;color:var(--gold);text-align:center}
+.lights{height:14px;margin:0 -16px 18px;background:
+radial-gradient(circle at 12px 7px,var(--red) 5px,transparent 6px) 0 0/48px 14px,
+radial-gradient(circle at 36px 7px,var(--gold) 5px,transparent 6px) 0 0/48px 14px;opacity:.95}
+.sub{text-align:center;color:#cfe3d9;margin:0 0 22px}
+.card{background:var(--card);color:var(--fg);border-radius:14px;padding:22px;border-top:6px solid var(--red);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hide{display:none}
+label{font-weight:600;display:block;margin-bottom:8px}
+input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--fg)}
+input:focus{outline:3px solid var(--gold);border-color:var(--red)}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{margin-top:14px;padding:12px 20px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:700}
+.btn:hover{background:#951927}
+.note{color:var(--mut);font-size:.88rem;margin:10px 0 0}
+.err{color:var(--red);font-size:.9rem;margin:6px 0 0;min-height:1.2em}
+.prog{height:8px;background:var(--bar);border-radius:4px;overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.cnt{color:var(--mut);font-size:.9rem;margin-bottom:14px}
+.q{font-size:1.15rem;font-weight:600;margin:0 0 18px;min-height:3.4em}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:12px 14px;border:2px solid var(--line);background:#fff;color:var(--fg);border-radius:8px}
+.opt:hover{border-color:var(--red)}
+.opt.on{border-color:var(--red);background:#fdeceb}
+.back{background:none;border:0;color:var(--mut);padding:8px 0;margin-top:10px;text-decoration:underline}
+.res{margin:0 0 18px}
+.res h3{margin:0 0 2px;font-size:1.05rem}
+.res small{color:var(--mut)}
+.bar{height:10px;background:var(--bar);border-radius:5px;margin:6px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#1e7a54,#2f9e6b);border-radius:5px}
+.top{border-left:4px solid var(--gold);padding-left:12px}
+.top.first .bar i{background:linear-gradient(90deg,var(--red),#d9463a)}
+.top p{margin:6px 0 0}
+.saved{background:#e8f4ec;border-radius:8px;padding:10px 12px;font-size:.9rem;margin:0 0 18px}
+h2{font-family:"Mountains of Christmas",Georgia,serif;font-size:1.7rem;color:var(--gold);margin:34px 0 10px;text-align:center}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.board>li{background:rgba(255,248,240,.96);color:var(--fg);border-radius:10px;padding:10px 14px}
+.row{display:flex;justify-content:space-between;gap:8px 12px;align-items:baseline;flex-wrap:wrap}
+.dbtn{margin-left:8px;padding:4px 10px;border:1px solid var(--red);background:transparent;color:var(--red);border-radius:6px;font-size:.85rem}
+.dbtn:hover{background:#fdeceb}
+.det{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.det h4{margin:12px 0 6px;font-size:.95rem}
+.det ol{margin:0;padding-left:22px;font-size:.88rem;color:var(--mut)}
+.det ol li{margin-bottom:6px}
+.det ol b{color:var(--fg);font-weight:600}
+.board b{overflow-wrap:anywhere}
+.board span{color:var(--red);font-weight:600;text-align:right;font-size:.92rem}
+.empty{text-align:center;color:#cfe3d9}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+<h1>Bạn hợp nghề công nghệ nào?</h1>
+<div class="lights" aria-hidden="true"></div>
+<p class="sub">20 câu hỏi, khoảng 4 phút. Kết quả của bạn sẽ hiện trên bảng chung bên dưới.</p>
+
+<section id="start" class="card">
+  <label for="name">Tên của bạn</label>
+  <input id="name" maxlength="30" placeholder="Ví dụ: Minh" autocomplete="nickname">
+  <p class="err" id="err"></p>
+  <p class="note">Tên và kết quả sẽ được hiển thị công khai. Hãy dùng tên bạn muốn mọi người thấy.</p>
+  <button class="btn" id="go">Bắt đầu làm bài</button>
+</section>
+
+<section id="quiz" class="card hide">
+  <div class="prog"><i id="pb"></i></div>
+  <div class="cnt" id="cnt"></div>
+  <p class="q" id="q"></p>
+  <div class="opts" id="opts"></div>
+  <button class="back" id="back">Câu trước</button>
+</section>
+
+<section id="out" class="card hide"></section>
+
+<h2>Bảng vàng mọi người</h2>
+<ul class="board" id="board"><li class="empty">Đang tải...</li></ul>
+</main>
+
+<script>
+/* DÁN link Firebase Realtime Database vào đây để lưu chung cho mọi người.
+   Ví dụ: "https://ten-du-an-default-rtdb.firebaseio.com"
+   Để trống thì kết quả chỉ lưu trên trình duyệt của người làm bài. */
+const DB_URL="";
+
+const JOBS={
+web:{n:"Lập trình Web (Frontend / Backend)",d:"Xây dựng website và hệ thống phía sau phục vụ nhiều người dùng.",s:"Học HTML, CSS, JavaScript, rồi chọn React hoặc Node.js. Làm 2–3 dự án nhỏ đưa lên GitHub."},
+app:{n:"Lập trình Mobile / Game",d:"Tạo ứng dụng điện thoại và trò chơi tương tác.",s:"Thử Kotlin hoặc Flutter cho ứng dụng; Unity hoặc Godot cho game. Hoàn thiện một game nhỏ."},
+data:{n:"Dữ liệu và AI",d:"Phân tích dữ liệu, xây mô hình dự đoán, học máy.",s:"Học Python, SQL, pandas. Làm bài phân tích trên Kaggle rồi tiến tới machine learning."},
+sec:{n:"An ninh mạng",d:"Tìm lỗ hổng và bảo vệ hệ thống khỏi tấn công.",s:"Học nền tảng mạng và Linux. Luyện trên TryHackMe hoặc Hack The Box."},
+devops:{n:"DevOps / Hạ tầng đám mây",d:"Vận hành server, tự động hóa triển khai, giữ hệ thống ổn định.",s:"Học Linux, Docker, Git, CI/CD, rồi một nền tảng cloud như AWS."},
+ux:{n:"Thiết kế UI/UX",d:"Thiết kế giao diện và trải nghiệm dễ dùng, dựa trên nhu cầu người dùng.",s:"Học Figma, làm 2–3 bản thiết kế hoàn chỉnh kèm phần giải thích quyết định."},
+qa:{n:"Kiểm thử phần mềm (QA / Tester)",d:"Đảm bảo sản phẩm chạy đúng, tìm lỗi trước khi đến tay người dùng.",s:"Học quy trình test, viết test case, rồi test tự động với Selenium hoặc Playwright."},
+emb:{n:"Nhúng / IoT / Điện tử",d:"Lập trình thiết bị phần cứng, cảm biến, vi điều khiển.",s:"Mua Arduino hoặc ESP32, học C/C++ và làm một thiết bị thực tế."}
+};
+const Q=[
+["Tôi thích xây giao diện và thấy kết quả ngay trên màn hình.",{web:2,ux:1}],
+["Tôi thích làm việc với con số, thống kê, tìm quy luật trong dữ liệu.",{data:2}],
+["Tôi tò mò hệ thống bị tấn công như thế nào và cách phòng thủ.",{sec:2}],
+["Tôi thích lắp mạch, cảm biến, thiết bị phần cứng.",{emb:2}],
+["Tôi để ý màu sắc, bố cục và cảm giác khi người dùng sử dụng sản phẩm.",{ux:2,web:1}],
+["Tôi đủ kiên nhẫn để soi từng chi tiết nhỏ nhằm tìm lỗi.",{qa:2,sec:1}],
+["Tôi muốn tự làm một trò chơi hoặc ứng dụng điện thoại.",{app:2}],
+["Tôi thích cài đặt server, cấu hình mạng, tự động hóa công việc lặp lại.",{devops:2,sec:1}],
+["Tôi hứng thú với trí tuệ nhân tạo và machine learning.",{data:2}],
+["Tôi thích các bài toán logic, giải thuật hóc búa.",{app:1,data:1,sec:1}],
+["Tôi thích đồ họa, hoạt ảnh và vật lý trong game.",{app:2,ux:1}],
+["Tôi giữ được bình tĩnh khi hệ thống gặp sự cố khẩn cấp.",{devops:2,sec:1}],
+["Tôi thích viết code gần phần cứng và tối ưu từng byte bộ nhớ.",{emb:2,app:1}],
+["Tôi thích trò chuyện với người dùng để hiểu họ thật sự cần gì.",{ux:2,qa:1}],
+["Tôi thích tự học công nghệ mới liên tục.",{web:1,devops:1,data:1}],
+["Tôi thích kiểm thử có hệ thống và viết kịch bản test tự động.",{qa:2,devops:1}],
+["Tôi muốn xây dựng website hoặc hệ thống backend cho nhiều người dùng.",{web:2,devops:1}],
+["Tôi thích giải thích một vấn đề kỹ thuật phức tạp cho người khác hiểu.",{web:1,data:1,ux:1}],
+["Tôi muốn sản phẩm mình làm ra được nhiều người thật sự sử dụng.",{web:1,app:1,ux:1}],
+["Tôi thích tìm cách để máy móc tự làm thay những việc thủ công.",{devops:1,emb:1,data:1}]
+];
+const L=["Hoàn toàn không đúng","Hơi không đúng","Bình thường","Khá đúng","Rất đúng"];
+const $=id=>document.getElementById(id);
+let i=0,ans=Array(Q.length).fill(0),who="";
+
+/* ---------- Lưu và đọc kết quả ---------- */
+async function saveResult(rec){
+  if(DB_URL){
+    const r=await fetch(DB_URL.replace(/\/$/,"")+"/results.json",{method:"POST",body:JSON.stringify(rec)});
+    if(!r.ok)throw new Error("save");
+    return;
+  }
+  const a=JSON.parse(localStorage.getItem("ketqua")||"[]");a.push(rec);
+  localStorage.setItem("ketqua",JSON.stringify(a));
+}
+async function loadResults(){
+  if(DB_URL){
+    const u=DB_URL.replace(/\/$/,"")+"/results.json?orderBy="+encodeURIComponent('"$key"')+"&limitToLast=50";
+    const r=await fetch(u);if(!r.ok)throw new Error("load");
+    const o=await r.json()||{};return Object.values(o);
+  }
+  try{return JSON.parse(localStorage.getItem("ketqua")||"[]")}catch(e){return[]}
+}
+function exportTxt(x){
+  const name=String(x.name||"").slice(0,30);
+  const L2=["KẾT QUẢ TRẮC NGHIỆM NGHỀ CÔNG NGHỆ","Tên: "+name,"Ngày làm: "+new Date(+x.t||Date.now()).toLocaleString("vi-VN"),""];
+  if(Array.isArray(x.a)&&x.a.length===Q.length&&x.a.every(v=>Number.isInteger(v)&&v>=1&&v<=5)){
+    L2.push("MỨC PHÙ HỢP TỪNG NGHỀ");
+    calc(x.a).forEach(o=>L2.push("- "+JOBS[o.k].n+": "+o.p+"%"));
+    L2.push("","CÁC CÂU ĐÃ TRẢ LỜI");
+    Q.forEach((q,n)=>L2.push((n+1)+". "+q[0]+"\n   → "+L[x.a[n]-1]));
+  }else{
+    L2.push("Nghề phù hợp nhất: "+(JOBS[x.job]?JOBS[x.job].n:"")+" ("+(+x.pct||0)+"%)","(Không có dữ liệu chi tiết)");
+  }
+  const blob=new Blob(["\ufeff"+L2.join("\n")],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="ketqua-"+(name.replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"")||"ban")+".txt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function calc(a){
+  const sc={},mx={};
+  Object.keys(JOBS).forEach(k=>{sc[k]=0;mx[k]=0});
+  Q.forEach(([,w],n)=>{for(const k in w){sc[k]+=a[n]*w[k];mx[k]+=5*w[k]}});
+  return Object.keys(JOBS).map(k=>({k,p:Math.round(sc[k]/mx[k]*100)})).sort((a,b)=>b.p-a.p);
+}
+function fillDetail(el,x){
+  if(!Array.isArray(x.a)||x.a.length!==Q.length||!x.a.every(v=>Number.isInteger(v)&&v>=1&&v<=5)){
+    el.textContent="Kết quả này không có dữ liệu chi tiết.";return;
+  }
+  const h1=document.createElement("h4");h1.textContent="Mức phù hợp từng nghề";el.appendChild(h1);
+  calc(x.a).forEach(o=>{
+    const d=document.createElement("div"),t=document.createElement("small"),bar=document.createElement("div"),f=document.createElement("i");
+    d.className="res";d.style.margin="0 0 8px";
+    t.textContent=JOBS[o.k].n+": "+o.p+"%";
+    bar.className="bar";f.style.width=o.p+"%";bar.appendChild(f);
+    d.append(t,bar);el.appendChild(d);
+  });
+  const h2=document.createElement("h4"),ol=document.createElement("ol");
+  h2.textContent="Các câu đã trả lời";el.appendChild(h2);
+  Q.forEach((q,n)=>{
+    const li=document.createElement("li"),b=document.createElement("b");
+    b.textContent=L[x.a[n]-1];li.append(q[0]+" → ",b);ol.appendChild(li);
+  });
+  el.appendChild(ol);
+}
+async function drawBoard(){
+  const ul=$("board");
+  try{
+    const list=(await loadResults()).sort((a,b)=>b.t-a.t).slice(0,50);
+    ul.innerHTML="";
+    if(!list.length){ul.innerHTML="<li class='empty'>Chưa có ai làm bài. Bạn có thể là người đầu tiên!</li>";return}
+    list.forEach(x=>{
+      const li=document.createElement("li"),row=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span"),btn=document.createElement("button"),det=document.createElement("div");
+      row.className="row";det.className="det hide";btn.className="dbtn";btn.textContent="Chi tiết";
+      b.textContent=String(x.name||"").slice(0,30);
+      s.textContent=(JOBS[x.job]?JOBS[x.job].n:"")+" · "+(+x.pct||0)+"%";
+      const tx=document.createElement("button");tx.className="dbtn";tx.textContent="Xuất .txt";tx.onclick=()=>exportTxt(x);
+      s.append(btn,tx);
+      btn.onclick=()=>{if(!det.firstChild)fillDetail(det,x);const hidden=det.classList.toggle("hide");btn.textContent=hidden?"Chi tiết":"Thu gọn"};
+      row.append(b,s);li.append(row,det);ul.appendChild(li);
+    });
+  }catch(e){ul.innerHTML="<li class='empty'>Không tải được bảng kết quả. Kiểm tra lại cấu hình DB_URL.</li>"}
+}
+
+/* ---------- Luồng làm bài ---------- */
+$("go").onclick=()=>{
+  const n=$("name").value.trim();
+  if(!n){$("err").textContent="Hãy nhập tên trước khi bắt đầu.";return}
+  who=n;$("start").classList.add("hide");$("quiz").classList.remove("hide");show();
+};
+$("name").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()});
+
+function show(){
+  $("pb").style.width=(i/Q.length*100)+"%";
+  $("cnt").textContent="Câu "+(i+1)+" / "+Q.length;
+  $("q").textContent=Q[i][0];
+  $("opts").innerHTML="";
+  L.forEach((t,k)=>{
+    const b=document.createElement("button");
+    b.className="opt"+(ans[i]===k+1?" on":"");b.textContent=t;
+    b.onclick=()=>{ans[i]=k+1;i++;i<Q.length?show():finish()};
+    $("opts").appendChild(b);
+  });
+  $("back").style.visibility=i?"visible":"hidden";
+}
+$("back").onclick=()=>{if(i>0){i--;show()}};
+
+async function finish(){
+  const r=calc(ans);
+  let h="<h3 style='margin:0 0 12px;font-size:1.3rem'></h3><div class='saved' id='saved'>Đang lưu kết quả...</div>";
+  r.forEach((x,n)=>{
+    const j=JOBS[x.k];
+    h+="<div class='res"+(n<3?" top":"")+(n===0?" first":"")+"'><h3>"+j.n+"</h3><small>Mức phù hợp: "+x.p+"%</small>"
+      +"<div class='bar'><i style='width:"+x.p+"%'></i></div>"
+      +(n<3?"<p>"+j.d+"</p><p><b>Bước đầu:</b> "+j.s+"</p>":"")+"</div>";
+  });
+  h+="<p class='note'>Đây là gợi ý tham khảo dựa trên sở thích, không thay thế việc thử sức thực tế.</p><button class='btn' id='again'>Làm lại</button>";
+  $("quiz").classList.add("hide");$("out").classList.remove("hide");$("out").innerHTML=h;
+  $("out").querySelector("h3").textContent="Giáng sinh vui vẻ, "+who+"!";
+  $("again").onclick=()=>{i=0;ans=Array(Q.length).fill(0);$("out").classList.add("hide");$("start").classList.remove("hide")};
+  window.scrollTo(0,0);
+  try{
+    await saveResult({name:who,job:r[0].k,pct:r[0].p,t:Date.now(),a:ans.slice()});
+    $("saved").textContent="Đã lưu. Kết quả của bạn hiện trên bảng vàng bên dưới, bấm Chi tiết để xem từng câu trả lời.";
+  }catch(e){$("saved").textContent="Chưa lưu được kết quả. Kiểm tra kết nối mạng rồi làm lại."}
+  drawBoard();
+}
+
+/* ---------- Tuyết rơi ---------- */
+(function(){
+  const c=$("snow"),x=c.getContext("2d");
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  let w,h,f=[];
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight}
+  size();addEventListener("resize",size);
+  for(let k=0;k<70;k++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.8,v:.4+Math.random()*1.1,d:Math.random()*6});
+  (function loop(){
+    x.clearRect(0,0,w,h);x.fillStyle="rgba(255,255,255,.85)";
+    f.forEach(p=>{p.y+=p.v;p.d+=.01;p.x+=Math.sin(p.d)*.5;
+      if(p.y>h){p.y=-5;p.x=Math.random()*w}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()});
+    requestAnimationFrame(loop);
+  })();
+})();
+
+drawBoard();
+</script>
+</body>
+</html>
